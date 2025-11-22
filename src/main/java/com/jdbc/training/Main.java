@@ -16,9 +16,13 @@ public class Main {
 
 		EmployeeDao edao = new EmployeeDaoImpl();
 		
-		Employee shiv = new Employee(5,"Harshh", "M",4647);
+		Employee shiv = new Employee(5,"Ankit Pal", "N/A",50000);
 		
-		edao.saveEmp(shiv);
+//		edao.saveEmp(shiv);
+		
+		edao.updateEmp(shiv);
+		
+		
 //		
 //		try {
 //			Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/test_db","root","Gaurav123@");

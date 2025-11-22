@@ -9,6 +9,9 @@ import com.jdbc.training.entity.Employee;
 
 public class EmployeeDaoImpl implements EmployeeDao {
 
+	private static  final String INSERT_QUERY = "INSERT INTO EMPLOYEE VALUES (%d,'%s', '%s',%d)";
+	private static final String UPDATE_QUERY = "UPDATE EMPLOYEE SET NAME = '%s', GENDER = '%s', SALARY = %d WHERE ID = %d";
+	
 	private static Connection conn = null;
 	
 	static {
@@ -24,14 +27,22 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	public void saveEmp(Employee e) throws SQLException {
 		Statement statement = conn.createStatement();
 		
-		statement.executeUpdate("INSERT INTO EMPLOYEE VALUES(" + e.getId() + ",'" + e.getName() + "','" + e.getGender()+ "'," + e.getSalary() + ")");
-		
+		statement.executeUpdate(String.format(INSERT_QUERY , e.getId(), e.getName(),e.getGender(),e.getSalary()));
+		statement.close();
 		System.out.println("EmployeeDaoImpl.saveEmp()");
 	}
-
+   
 	@Override
 	public void updateEmp(Employee e) {
-		// TODO Auto-generated method stub
+		try(Statement statement = conn.createStatement()){
+		
+			statement.executeUpdate(String.format(UPDATE_QUERY, e.getName(), e.getGender(),e.getSalary(),e.getId()));
+				
+		}catch(SQLException exception) {
+			exception.printStackTrace();
+		}
+		
+		System.out.println("EmployeeDaoImpl.updateEmp()");
 		
 	}
 
